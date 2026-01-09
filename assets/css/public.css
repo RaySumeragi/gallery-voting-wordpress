@@ -1,0 +1,393 @@
+/**
+ * Gallery Voting WordPress - Public Styles
+ */
+
+/* Gallery Container */
+.gvw-gallery-container {
+    width: 100%;
+    margin: 20px 0;
+}
+
+/* Gallery Grid - Masonry Layout */
+.gvw-gallery-grid {
+    display: grid;
+    gap: 20px;
+    margin: 0 auto;
+}
+
+/* Grid columns based on data attribute */
+.gvw-gallery-grid[data-columns="2"] {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.gvw-gallery-grid[data-columns="3"] {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.gvw-gallery-grid[data-columns="4"] {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.gvw-gallery-grid[data-columns="5"] {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.gvw-gallery-grid[data-columns="6"] {
+    grid-template-columns: repeat(6, 1fr);
+}
+
+/* Responsive columns */
+@media (max-width: 1200px) {
+    .gvw-gallery-grid[data-columns="6"],
+    .gvw-gallery-grid[data-columns="5"] {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .gvw-gallery-grid[data-columns="6"],
+    .gvw-gallery-grid[data-columns="5"],
+    .gvw-gallery-grid[data-columns="4"] {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .gvw-gallery-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .gvw-gallery-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Gallery Item */
+.gvw-gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #000;
+    cursor: pointer;
+}
+
+.gvw-gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Image Wrapper */
+.gvw-image-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.gvw-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Overlay */
+.gvw-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.5) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 15px;
+}
+
+.gvw-gallery-item:hover .gvw-overlay {
+    opacity: 1;
+}
+
+/* Badge (SPLASH) */
+.gvw-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Vote Buttons */
+.gvw-vote-buttons {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    gap: 8px;
+}
+
+.gvw-vote-btn {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.gvw-vote-btn:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 1);
+}
+
+.gvw-vote-btn svg {
+    width: 20px;
+    height: 20px;
+    margin-bottom: 2px;
+}
+
+.gvw-vote-like svg {
+    stroke: #FFA500;
+}
+
+.gvw-vote-love svg {
+    fill: #FF1493;
+}
+
+.gvw-vote-btn.voted {
+    background: linear-gradient(135deg, #FF6B6B 0%, #FF1493 100%);
+    color: white;
+}
+
+.gvw-vote-btn.voted svg {
+    stroke: white;
+    fill: white;
+}
+
+.gvw-vote-count {
+    font-size: 10px;
+    font-weight: 600;
+    color: #333;
+}
+
+.gvw-vote-btn.voted .gvw-vote-count {
+    color: white;
+}
+
+/* Action Buttons */
+.gvw-action-buttons {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    display: flex;
+    gap: 8px;
+}
+
+.gvw-action-btn {
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+}
+
+.gvw-action-btn:hover {
+    background: rgba(255, 255, 255, 0.95);
+    transform: scale(1.1);
+}
+
+.gvw-action-btn:hover svg {
+    stroke: #333;
+}
+
+/* Color Palette (Paint by Numbers) */
+.gvw-color-palette {
+    position: absolute;
+    left: 15px;
+    bottom: 15px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2px;
+    max-width: 200px;
+}
+
+.gvw-palette-color {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7px;
+    color: white;
+    font-weight: 600;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Lightbox */
+.gvw-lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999999;
+}
+
+.gvw-lightbox.active {
+    display: block;
+}
+
+.gvw-lightbox-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+}
+
+.gvw-lightbox-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gvw-lightbox-image {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.gvw-lightbox-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.gvw-lightbox-close:hover {
+    transform: scale(1.2);
+}
+
+.gvw-lightbox-controls {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+}
+
+.gvw-lightbox-download {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.gvw-lightbox-download:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Loading state */
+.gvw-loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Animation for vote success */
+@keyframes voteSuccess {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.gvw-vote-btn.success {
+    animation: voteSuccess 0.5s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .gvw-badge {
+        font-size: 10px;
+        padding: 4px 8px;
+    }
+
+    .gvw-vote-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .gvw-vote-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .gvw-action-btn {
+        width: 35px;
+        height: 35px;
+    }
+
+    .gvw-color-palette {
+        max-width: 150px;
+    }
+
+    .gvw-palette-color {
+        width: 10px;
+        height: 10px;
+        font-size: 6px;
+    }
+}
