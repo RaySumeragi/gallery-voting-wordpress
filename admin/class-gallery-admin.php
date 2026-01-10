@@ -39,8 +39,19 @@ class GVW_Admin {
      */
     public function enqueue_admin_assets($hook) {
         // Only load on gallery edit pages
-        global $post_type;
-        if ($post_type !== 'gvw_gallery') {
+        global $post, $post_type;
+
+        // Check if we're on the right page
+        if (!in_array($hook, array('post.php', 'post-new.php'))) {
+            return;
+        }
+
+        // Check post type
+        if (isset($post) && $post->post_type !== 'gvw_gallery') {
+            return;
+        }
+
+        if (!isset($post) && $post_type !== 'gvw_gallery') {
             return;
         }
 

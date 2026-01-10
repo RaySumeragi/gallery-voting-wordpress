@@ -236,34 +236,61 @@ class GVW_Post_Type {
      * Save gallery meta
      */
     public function save_gallery_meta($post_id, $post) {
+        // Debug logging (can be removed in production)
+        error_log('GVW: save_gallery_meta called for post_id: ' . $post_id);
+
         // Verify nonce
-        if (!isset($_POST['gvw_gallery_meta_nonce']) || !wp_verify_nonce($_POST['gvw_gallery_meta_nonce'], 'gvw_gallery_meta')) {
+        if (!isset($_POST['gvw_gallery_meta_nonce'])) {
+            error_log('GVW: Nonce not set');
+            return;
+        }
+
+        if (!wp_verify_nonce($_POST['gvw_gallery_meta_nonce'], 'gvw_gallery_meta')) {
+            error_log('GVW: Nonce verification failed');
             return;
         }
 
         // Check autosave
         if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
+            error_log('GVW: Autosave, skipping');
             return;
         }
 
         // Check permissions
         if (!current_user_can('edit_post', $post_id)) {
+            error_log('GVW: User cannot edit post');
             return;
         }
 
-        // Save gallery images
+        // Check if this is a revision
+        if (wp_is_post_revision($post_id)) {
+            error_log('GVW: Post is revision, skipping');
+            return;
+        }
+
+        // Save gallery images (allow empty values)
         if (isset($_POST['gvw_gallery_images'])) {
-            update_post_meta($post_id, '_gvw_gallery_images', sanitize_text_field($_POST['gvw_gallery_images']));
+            $images = sanitize_text_field($_POST['gvw_gallery_images']);
+            update_post_meta($post_id, '_gvw_gallery_images', $images);
+            error_log('GVW: Saved images: ' . $images);
+        } else {
+            error_log('GVW: No images field in POST');
         }
 
         // Save layout
         if (isset($_POST['gvw_gallery_layout'])) {
-            update_post_meta($post_id, '_gvw_gallery_layout', sanitize_text_field($_POST['gvw_gallery_layout']));
+            $layout = sanitize_text_field($_POST['gvw_gallery_layout']);
+            update_post_meta($post_id, '_gvw_gallery_layout', $layout);
+            error_log('GVW: Saved layout: ' . $layout);
         }
 
         // Save columns
         if (isset($_POST['gvw_gallery_columns'])) {
-            update_post_meta($post_id, '_gvw_gallery_columns', sanitize_text_field($_POST['gvw_gallery_columns']));
+            $columns = sanitize_text_field($_POST['gvw_gallery_columns']);
+            update_post_meta($post_id, '_gvw_gallery_columns', $columns);
+            error_log('GVW: Saved columns: ' . $columns);
         }
+
+        error_log('GVW: save_gallery_meta completed successfully');
     }
 }

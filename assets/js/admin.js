@@ -7,11 +7,19 @@
 
     $(document).ready(function() {
 
+        // Check if we're on the right page
+        if (!$('.gvw-gallery-images-container').length) {
+            return;
+        }
+
+        console.log('GVW Admin JS loaded');
+
         // WordPress Media Uploader
         let mediaUploader;
 
         $('.gvw-add-images').on('click', function(e) {
             e.preventDefault();
+            console.log('Add images clicked');
 
             // If the uploader object has already been created, reopen the dialog
             if (mediaUploader) {
@@ -37,6 +45,8 @@
                 const imageIds = [];
                 const $imagesList = $('.gvw-gallery-images-list');
 
+                console.log('Images selected:', selection.length);
+
                 selection.map(function(attachment) {
                     attachment = attachment.toJSON();
                     imageIds.push(attachment.id);
@@ -53,6 +63,7 @@
 
                 // Update hidden input
                 updateImageIds();
+                console.log('Images added, hidden input updated');
             });
 
             // Open the uploader dialog
@@ -62,21 +73,29 @@
         // Remove image
         $(document).on('click', '.gvw-remove-image', function(e) {
             e.preventDefault();
+            console.log('Remove image clicked');
             $(this).closest('.gvw-gallery-image').fadeOut(300, function() {
                 $(this).remove();
                 updateImageIds();
+                console.log('Image removed, hidden input updated');
             });
         });
 
         // Make images sortable
-        $('.gvw-gallery-images-list').sortable({
-            items: '.gvw-gallery-image',
-            cursor: 'move',
-            placeholder: 'ui-sortable-placeholder',
-            update: function() {
-                updateImageIds();
-            }
-        });
+        if ($.fn.sortable) {
+            $('.gvw-gallery-images-list').sortable({
+                items: '.gvw-gallery-image',
+                cursor: 'move',
+                placeholder: 'ui-sortable-placeholder',
+                update: function() {
+                    updateImageIds();
+                    console.log('Images reordered, hidden input updated');
+                }
+            });
+            console.log('Sortable initialized');
+        } else {
+            console.warn('jQuery UI Sortable not available');
+        }
 
         // Update hidden input with image IDs
         function updateImageIds() {
@@ -84,8 +103,13 @@
             $('.gvw-gallery-image').each(function() {
                 imageIds.push($(this).data('id'));
             });
-            $('#gvw_gallery_images').val(imageIds.join(','));
+            const idsString = imageIds.join(',');
+            $('#gvw_gallery_images').val(idsString);
+            console.log('Hidden input value:', idsString);
         }
+
+        // Initialize on page load
+        updateImageIds();
 
         // Shortcode copy functionality
         $('#gvw_gallery_shortcode input[type="text"]').on('click', function() {
