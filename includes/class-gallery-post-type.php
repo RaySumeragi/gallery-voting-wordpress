@@ -34,6 +34,12 @@ class GVW_Post_Type {
         add_action('init', array($this, 'register_post_type'));
         add_action('add_meta_boxes', array($this, 'add_meta_boxes'));
         add_action('save_post_gvw_gallery', array($this, 'save_gallery_meta'), 10, 2);
+
+        // Also hook into generic save_post as fallback
+        add_action('save_post', array($this, 'save_gallery_meta_fallback'), 10, 2);
+
+        // Add admin notices
+        add_action('admin_notices', array($this, 'show_save_notices'));
     }
 
     /**
@@ -115,8 +121,18 @@ class GVW_Post_Type {
 
         $images = get_post_meta($post->ID, '_gvw_gallery_images', true);
         $image_ids = $images ? explode(',', $images) : array();
+
+        // Debug output
+        echo '<!-- DEBUG: Post ID: ' . $post->ID . ' -->';
+        echo '<!-- DEBUG: Saved images meta: ' . esc_attr($images) . ' -->';
         ?>
         <div class="gvw-gallery-images-container">
+            <p style="background: #f0f0f1; padding: 10px; border-left: 4px solid #2271b1; margin-bottom: 15px;">
+                <strong>Debug Info:</strong><br>
+                Post ID: <?php echo $post->ID; ?><br>
+                Gespeicherte Bilder: <code><?php echo $images ? $images : '(leer)'; ?></code><br>
+                Anzahl Bilder: <?php echo count(array_filter($image_ids)); ?>
+            </p>
             <div class="gvw-gallery-images-list">
                 <?php
                 if (!empty($image_ids)) {
@@ -133,6 +149,9 @@ class GVW_Post_Type {
                 }
                 ?>
             </div>
+            <p style="margin-top: 10px; font-size: 11px; color: #666;">
+                Hidden Input Wert: <code id="gvw_debug_value"><?php echo esc_attr($images); ?></code>
+            </p>
             <input type="hidden" id="gvw_gallery_images" name="gvw_gallery_images" value="<?php echo esc_attr($images); ?>" />
             <button type="button" class="button button-primary gvw-add-images">
                 <?php _e('Bilder hinzufügen', 'gallery-voting-wp'); ?>
@@ -292,5 +311,40 @@ class GVW_Post_Type {
         }
 
         error_log('GVW: save_gallery_meta completed successfully');
+    }
+
+    /**
+     * Fallback save function
+     */
+    public function save_gallery_meta_fallback($post_id, $post) {
+        // Only process for gvw_gallery post type
+        if (!isset($post->post_type) || $post->post_type !== 'gvw_gallery') {
+            return;
+        }
+
+        error_log('GVW: save_gallery_meta_fallback called for post_id: ' . $post_id);
+
+        // Call the main save function
+        $this->save_gallery_meta($post_id, $post);
+    }
+
+    /**
+     * Show admin notices
+     */
+    public function show_save_notices() {
+        global $post, $pagenow;
+
+        if ($pagenow !== 'post.php' || !isset($post) || $post->post_type !== 'gvw_gallery') {
+            return;
+        }
+
+        if (isset($_GET['message']) && $_GET['message'] == 1) {
+            $images = get_post_meta($post->ID, '_gvw_gallery_images', true);
+            $count = $images ? count(array_filter(explode(',', $images))) : 0;
+
+            echo '<div class="notice notice-info is-dismissible">';
+            echo '<p><strong>Gallery Voting Info:</strong> ' . $count . ' Bilder gespeichert.</p>';
+            echo '</div>';
+        }
     }
 }

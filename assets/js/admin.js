@@ -105,11 +105,14 @@
             });
             const idsString = imageIds.join(',');
             $('#gvw_gallery_images').val(idsString);
+            $('#gvw_debug_value').text(idsString || '(leer)');
             console.log('Hidden input value:', idsString);
+            console.log('Image IDs array:', imageIds);
         }
 
         // Initialize on page load
         updateImageIds();
+        console.log('Initial value loaded:', $('#gvw_gallery_images').val());
 
         // Shortcode copy functionality
         $('#gvw_gallery_shortcode input[type="text"]').on('click', function() {
